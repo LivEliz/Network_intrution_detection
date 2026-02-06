@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Intrusion Detection</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+            text-align: center;
+            margin: 40px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 6px;
+            width: 250px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+        }
+        h3 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Network Intrusion Detection System</h2>
+
+
+<h3>Upload Network CSV</h3>
+<form action="/predict_csv" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv,.txt" required>
+    <button type="submit">Analyze Traffic</button>
+</form>
+
+
+{% if table %}
+    <h3>Prediction Results</h3>
+    {{ table | safe }}
+{% endif %}
+
+</body>
+</html>
